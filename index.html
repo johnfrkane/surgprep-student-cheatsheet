@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SurgPrep Student Surgical Knowledge Cheatsheet</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --paper: #f7f2ea;
+      --panel: rgba(255, 255, 255, 0.9);
+      --card: rgba(255, 255, 255, 0.95);
+      --line: rgba(20, 33, 61, 0.14);
+      --shadow: 0 24px 60px rgba(20, 33, 61, 0.12);
+      --accent: #e8581a;
+      --accent-soft: rgba(232, 88, 26, 0.12);
+      --support: #0f766e;
+      --support-soft: rgba(15, 118, 110, 0.12);
+      --muted: #5f6472;
+      --deep: #102038;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(232, 88, 26, 0.11), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.12), transparent 30%),
+        linear-gradient(180deg, #fcfaf6 0%, var(--paper) 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      padding: 26px;
+    }
+
+    .shell {
+      max-width: 1460px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      padding: 30px 30px 24px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(247, 242, 234, 0.88)),
+        radial-gradient(circle at bottom right, rgba(232, 88, 26, 0.08), transparent 34%);
+    }
+
+    .eyebrow,
+    .featured-badge,
+    .specialty-tag,
+    .micro-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      background: rgba(20, 33, 61, 0.06);
+      color: var(--deep);
+    }
+
+    .featured-badge {
+      background: rgba(232, 88, 26, 0.14);
+      color: var(--accent);
+    }
+
+    .specialty-tag,
+    .micro-tag {
+      background: rgba(20, 33, 61, 0.06);
+      color: var(--deep);
+    }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(2rem, 3vw, 3.5rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      max-width: 940px;
+    }
+
+    .hero p,
+    .part-intro,
+    .specialty-description,
+    .operation-summary,
+    .placeholder-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 30px 0;
+    }
+
+    .switch {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 15px 18px;
+      min-width: 280px;
+      text-align: left;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      cursor: pointer;
+      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
+      box-shadow: 0 0 0 4px rgba(34, 114, 255, 0.08), inset 0 0 0 1px rgba(20, 33, 61, 0.05);
+    }
+
+    .switch:hover,
+    .switch:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(20, 33, 61, 0.12);
+      box-shadow: 0 0 0 5px rgba(34, 114, 255, 0.14), inset 0 0 0 1px rgba(20, 33, 61, 0.08);
+      outline: none;
+    }
+
+    .switch strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    .switch .switch-title {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .switch .switch-description {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .switch[data-part="a"] {
+      background: linear-gradient(180deg, #fff, rgba(232, 88, 26, 0.04));
+    }
+
+    .switch[data-part="b"] {
+      background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.04));
+    }
+
+    .switch[data-part="c"] {
+      background: linear-gradient(180deg, #fff, rgba(20, 33, 61, 0.04));
+    }
+
+    .switch.active[data-part="a"] {
+      border-color: rgba(232, 88, 26, 0.32);
+      background: linear-gradient(180deg, #fff, var(--accent-soft));
+    }
+
+    .switch.active[data-part="b"] {
+      border-color: rgba(15, 118, 110, 0.34);
+      background: linear-gradient(180deg, #fff, var(--support-soft));
+    }
+
+    .switch.active[data-part="c"] {
+      border-color: rgba(20, 33, 61, 0.22);
+      background: linear-gradient(180deg, #fff, rgba(20, 33, 61, 0.08));
+    }
+
+    .content {
+      padding: 18px 30px 30px;
+    }
+
+    .part-panel[hidden] {
+      display: none;
+    }
+
+    .part-panel {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.66);
+    }
+
+    .part-header {
+      padding: 22px 22px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, rgba(232, 88, 26, 0.045));
+    }
+
+    #panel-b .part-header {
+      background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.06));
+    }
+
+    #panel-c .part-header {
+      background: linear-gradient(180deg, #fff, rgba(20, 33, 61, 0.05));
+    }
+
+    .part-header h2,
+    .specialty-heading h2,
+    .featured-header h2 {
+      margin: 10px 0 8px;
+      font-size: clamp(1.45rem, 2vw, 2.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .specialty-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .specialty-jump a {
+      text-decoration: none;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .featured-block,
+    .specialty-block,
+    .placeholder-block {
+      padding: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .featured-block {
+      background:
+        linear-gradient(180deg, rgba(232, 88, 26, 0.04), rgba(255, 255, 255, 0.86)),
+        radial-gradient(circle at top right, rgba(232, 88, 26, 0.08), transparent 38%);
+    }
+
+    .featured-header,
+    .specialty-heading {
+      max-width: 760px;
+    }
+
+    .operation-grid,
+    .placeholder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .operation-card,
+    .placeholder-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, rgba(247, 242, 234, 0.72));
+      overflow: hidden;
+    }
+
+    .operation-card {
+      transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+    }
+
+    .operation-card[open] {
+      border-color: rgba(232, 88, 26, 0.28);
+      box-shadow: 0 18px 34px rgba(20, 33, 61, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .operation-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px;
+    }
+
+    .operation-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .operation-card__modal-button,
+    .study-modal__close {
+      font: inherit;
+    }
+
+    .operation-card__modal-button {
+      appearance: none;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      padding: 18px;
+    }
+
+    .operation-card__modal-button:focus-visible,
+    .study-modal__close:focus-visible {
+      outline: 3px solid rgba(34, 114, 255, 0.28);
+      outline-offset: 3px;
+    }
+
+    .operation-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .operation-card h3,
+    .placeholder-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      line-height: 1.24;
+    }
+
+    .operation-sections,
+    .placeholder-body {
+      padding: 0 18px 18px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .study-section {
+      padding-top: 20px;
+      border-top: 1px solid rgba(20, 33, 61, 0.08);
+    }
+
+    .study-section h4 {
+      margin: 0 0 12px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .study-section p,
+    .placeholder-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .study-section ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .study-section li + li {
+      margin-top: 8px;
+    }
+
+    .study-section p + p,
+    .study-section ul + p,
+    .study-section p + ul {
+      margin-top: 14px;
+    }
+
+    .study-link-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .study-link-list a {
+      color: var(--deep);
+      font-weight: 700;
+    }
+
+    .study-link-list span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .study-callout {
+      border: 1px solid rgba(232, 88, 26, 0.18);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(232, 88, 26, 0.08), rgba(255, 255, 255, 0.92));
+      padding: 18px 20px;
+    }
+
+    .study-callout h5 {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .study-visual {
+      margin-top: 14px;
+      border: 1px solid rgba(20, 33, 61, 0.1);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .study-visual img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #fff;
+    }
+
+    .study-visual figcaption {
+      padding: 16px 18px 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .study-visual figcaption strong,
+    .study-visual figcaption span {
+      display: block;
+    }
+
+    .study-visual figcaption strong {
+      color: var(--deep);
+      margin-bottom: 6px;
+    }
+
+    .study-visual__fallback {
+      display: none;
+      padding: 14px;
+      border-top: 1px solid rgba(20, 33, 61, 0.08);
+      background: rgba(247, 242, 234, 0.7);
+    }
+
+    .study-visual__fallback.is-visible {
+      display: block;
+    }
+
+    .study-visual__fallback a {
+      color: var(--deep);
+      font-weight: 700;
+    }
+
+    .operation-card__cue {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .study-modal[hidden] {
+      display: none;
+    }
+
+    .study-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .study-modal__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 32, 56, 0.56);
+      backdrop-filter: blur(6px);
+    }
+
+    .study-modal__dialog {
+      position: relative;
+      z-index: 1;
+      width: min(1480px, calc(100vw - 24px));
+      max-height: calc(100vh - 24px);
+      border: 1px solid rgba(20, 33, 61, 0.14);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 234, 0.96));
+      box-shadow: 0 28px 80px rgba(16, 32, 56, 0.28);
+      overflow: hidden;
+    }
+
+    .study-modal__close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      appearance: none;
+      border: 1px solid rgba(20, 33, 61, 0.1);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--deep);
+      cursor: pointer;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .study-modal__content {
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+      padding: 42px 48px 48px;
+    }
+
+    .study-modal__header {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .study-modal__title,
+    .study-modal__summary {
+      margin: 0;
+    }
+
+    .study-modal__title {
+      font-size: clamp(1.45rem, 2vw, 2.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .study-modal__summary {
+      color: var(--muted);
+      line-height: 1.78;
+      font-size: 1.02rem;
+    }
+
+    .study-modal__content .study-modal__summary {
+      max-width: 1120px;
+      padding-right: 140px;
+    }
+
+    .study-modal__overview {
+      display: grid;
+      gap: 22px;
+    }
+
+    .study-modal__snapshot {
+      display: grid;
+      gap: 18px;
+      max-width: 1120px;
+    }
+
+    .study-modal__snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .study-modal__snapshot-card {
+      border: 1px solid rgba(20, 33, 61, 0.1);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(247, 242, 234, 0.9));
+      padding: 18px 18px 16px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+    }
+
+    .study-modal__snapshot-card h4 {
+      margin: 0 0 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .study-modal__snapshot-card p,
+    .study-modal__overview-note {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .study-modal__snapshot-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .study-modal__snapshot-card li + li {
+      margin-top: 6px;
+    }
+
+    .study-modal__overview-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .study-modal__expand-button {
+      appearance: none;
+      border: 1px solid rgba(232, 88, 26, 0.28);
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(232, 88, 26, 0.14), rgba(255, 255, 255, 0.98));
+      color: var(--deep);
+      cursor: pointer;
+      padding: 14px 18px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .study-modal__expand-button:focus-visible {
+      outline: 3px solid rgba(34, 114, 255, 0.28);
+      outline-offset: 3px;
+    }
+
+    .study-modal__detail[hidden] {
+      display: none;
+    }
+
+    .study-modal__detail {
+      display: grid;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(20, 33, 61, 0.08);
+    }
+
+    .study-modal__content .operation-sections {
+      padding: 0;
+      margin-top: 30px;
+      gap: 20px;
+    }
+
+    .study-modal__detail .operation-sections {
+      margin-top: 0;
+    }
+
+    .study-modal__content .study-section:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .specialty-block {
+      scroll-margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 14px;
+      }
+
+      .hero,
+      .switcher,
+      .content {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .hero {
+        padding-top: 22px;
+      }
+
+      .switcher {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .switch {
+        min-width: 0;
+        width: 100%;
+        padding: 13px 12px;
+      }
+
+      h1 {
+        font-size: clamp(1.65rem, 7vw, 2.35rem);
+      }
+
+      .featured-block,
+      .specialty-block,
+      .placeholder-block,
+      .part-header {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .study-modal {
+        padding: 12px;
+      }
+
+      .study-modal__dialog,
+      .study-modal__content {
+        max-height: calc(100vh - 24px);
+      }
+
+      .study-modal__content {
+        padding: 24px 20px 20px;
+      }
+
+      .study-modal__content .study-modal__summary {
+        max-width: none;
+        padding-right: 92px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .switcher {
+        grid-template-columns: 1fr;
+      }
+
+      .study-modal {
+        padding: 8px;
+        align-items: stretch;
+      }
+
+      .study-modal__dialog {
+        width: 100%;
+        max-height: calc(100vh - 16px);
+        border-radius: 22px;
+      }
+
+      .study-modal__content {
+        max-height: calc(100vh - 16px);
+        padding-top: 62px;
+      }
+
+      .study-modal__content .study-modal__summary {
+        padding-right: 0;
+      }
+
+      .study-modal__snapshot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="eyebrow">SurgPrep Study Guide</div>
+      <h1 id="guide-title">SurgPrep Student Surgical Knowledge Cheatsheet</h1>
+      <p id="guide-subtitle"></p>
+    </header>
+
+    <div class="switcher" aria-label="Study guide parts">
+      <button class="switch active" type="button" aria-pressed="true" aria-controls="panel-a" id="tab-a" data-part="a"></button>
+      <button class="switch" type="button" aria-pressed="false" aria-controls="panel-b" id="tab-b" data-part="b"></button>
+      <button class="switch" type="button" aria-pressed="false" aria-controls="panel-c" id="tab-c" data-part="c"></button>
+    </div>
+
+    <div class="content">
+      <section class="part-panel" id="panel-a" aria-labelledby="tab-a"></section>
+      <section class="part-panel" id="panel-b" aria-labelledby="tab-b" hidden></section>
+      <section class="part-panel" id="panel-c" aria-labelledby="tab-c" hidden></section>
+    </div>
+  </div>
+
+  <div class="study-modal" id="study-modal" hidden>
+    <div class="study-modal__overlay" data-study-modal-overlay></div>
+    <div class="study-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="study-modal-title" aria-describedby="study-modal-summary" tabindex="-1">
+      <button class="study-modal__close" type="button" data-study-modal-close aria-label="Close study view">Close</button>
+      <div class="study-modal__content">
+        <div class="study-modal__header">
+          <div class="operation-meta" id="study-modal-meta"></div>
+          <h2 class="study-modal__title" id="study-modal-title"></h2>
+          <p class="study-modal__summary" id="study-modal-summary"></p>
+        </div>
+        <div id="study-modal-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./study-data.js"></script>
+  <script>
+    const guide = window.STUDY_GUIDE_DATA;
+    const operationMap = new Map(guide.operations.map((operation) => [operation.id, operation]));
+    const specialtyMap = new Map(guide.parts.a.specialties.map((specialty) => [specialty.id, specialty]));
+    const operationEnhancementMap = guide.operationModalEnhancements || {};
+    const featuredOperationIds = new Set(guide.parts.a.featuredOperations);
+    const specialtyFragmentMap = new Map(
+      guide.parts.a.specialties.map((specialty) => [specialty.id, toFragmentId(specialty.id)])
+    );
+    let modalLastTrigger = null;
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toFragmentId(value) {
+      const normalized = String(value || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+
+      return normalized || "section";
+    }
+
+    function getSafeList(items, fieldName, operationName) {
+      if (Array.isArray(items)) {
+        return items.filter((item) => typeof item === "string" && item.trim().length > 0);
+      }
+
+      console.warn(`Invalid ${fieldName} for "${operationName}". Expected an array.`, items);
+      return ["Review source data for this section."];
+    }
+
+    function renderList(items, fieldName, operationName) {
+      const safeItems = getSafeList(items, fieldName, operationName);
+      return `<ul>${safeItems.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+    }
+
+    function getOperationSpecialtyLabel(operation) {
+      const specialty = specialtyMap.get(operation.specialtyId);
+      return specialty ? specialty.name : operation.specialtyId;
+    }
+
+    function shouldUseModalExperiment(operation) {
+      return Boolean(operation);
+    }
+
+    function getOperationEnhancement(operation) {
+      if (!operation || typeof operation.id !== "string") {
+        return {};
+      }
+
+      const enhancement = operationEnhancementMap[operation.id];
+      return enhancement && typeof enhancement === "object" ? enhancement : {};
+    }
+
+    function renderOperationStudySections(operation) {
+      return `
+        <section class="study-section">
+          <h4>Quick Anatomy Must-Know</h4>
+          ${renderList(operation.anatomy, "anatomy", operation.name)}
+        </section>
+        <section class="study-section">
+          <h4>Key Contraindications / Cautions</h4>
+          ${renderList(operation.contraindications, "contraindications", operation.name)}
+        </section>
+        <section class="study-section">
+          <h4>Usual Approaches</h4>
+          ${renderList(operation.approaches, "approaches", operation.name)}
+        </section>
+        <section class="study-section">
+          <h4>Important Complications</h4>
+          ${renderList(operation.complications, "complications", operation.name)}
+        </section>
+        <section class="study-section">
+          <h4>Questions a Surgeon May Ask</h4>
+          ${renderList(operation.surgeonQuestions, "surgeonQuestions", operation.name)}
+        </section>
+        <section class="study-section">
+          <h4>Student Pearls and Common Mistakes</h4>
+          ${renderList(operation.pearls, "pearls", operation.name)}
+        </section>
+      `;
+    }
+
+    function renderOperationStudyBody(operation) {
+      return `
+        <div class="operation-sections">
+          ${renderOperationStudySections(operation)}
+        </div>
+      `;
+    }
+
+    function renderParagraph(text) {
+      return `<p>${escapeHtml(typeof text === "string" && text.trim().length > 0 ? text : "Review source data for this section.")}</p>`;
+    }
+
+    function getDeepModalSection(section) {
+      return section && typeof section === "object" ? section : {};
+    }
+
+    function renderDeepResourceLinks(links, operationName) {
+      const safeLinks = Array.isArray(links) ? links : [];
+      if (safeLinks.length === 0) {
+        console.warn(`Invalid deep-modal links for "${operationName}". Expected a populated array.`, links);
+        return `<p>Review source data for linked references.</p>`;
+      }
+
+      return `
+        <ul class="study-link-list">
+          ${safeLinks.map((link) => {
+            const label = typeof link?.label === "string" ? link.label : "Reference Link";
+            const url = typeof link?.url === "string" ? link.url : "#";
+            const note = typeof link?.note === "string" ? link.note : "";
+            return `
+              <li>
+                <a href="${escapeHtml(url)}" target="_blank" rel="noreferrer">${escapeHtml(label)}</a>
+                ${note ? `<span>${escapeHtml(note)}</span>` : ""}
+              </li>
+            `;
+          }).join("")}
+        </ul>
+      `;
+    }
+
+    function renderEmbeddedVisual(visual, operationName) {
+      if (!visual || typeof visual.imageUrl !== "string" || visual.imageUrl.trim().length === 0) {
+        console.warn(`Invalid embedded visual for "${operationName}". Expected imageUrl.`, visual);
+        return "";
+      }
+
+      const title = typeof visual.title === "string" ? visual.title : "Embedded Study Visual";
+      const alt = typeof visual.alt === "string" ? visual.alt : `${operationName} visual`;
+      const caption = typeof visual.caption === "string" ? visual.caption : "";
+      const fallbackUrl = typeof visual.fallbackUrl === "string" && visual.fallbackUrl.trim().length > 0
+        ? visual.fallbackUrl
+        : visual.imageUrl;
+      const fallbackLabel = typeof visual.fallbackLabel === "string" && visual.fallbackLabel.trim().length > 0
+        ? visual.fallbackLabel
+        : "Open the visual reference in a new tab";
+
+      return `
+        <figure class="study-visual">
+          <img src="${escapeHtml(visual.imageUrl)}" alt="${escapeHtml(alt)}" loading="lazy" referrerpolicy="no-referrer" data-study-visual-image>
+          <figcaption>
+            <strong>${escapeHtml(title)}</strong>
+            ${caption ? `<span>${escapeHtml(caption)}</span>` : ""}
+          </figcaption>
+          <div class="study-visual__fallback" data-study-visual-fallback>
+            <p>Embedded image unavailable.</p>
+            <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noreferrer">${escapeHtml(fallbackLabel)}</a>
+          </div>
+        </figure>
+      `;
+    }
+
+    function getQuickSnapshot(operation) {
+      const quickSnapshot = getDeepModalSection(operation.deepModal?.quickSnapshot);
+      return {
+        definition: typeof quickSnapshot.definition === "string" && quickSnapshot.definition.trim().length > 0
+          ? quickSnapshot.definition
+          : operation.shortReason,
+        whyItGetsRepaired: Array.isArray(quickSnapshot.whyItGetsRepaired) && quickSnapshot.whyItGetsRepaired.length > 0
+          ? quickSnapshot.whyItGetsRepaired
+          : operation.approaches,
+        anatomyAnchors: Array.isArray(quickSnapshot.anatomyAnchors) && quickSnapshot.anatomyAnchors.length > 0
+          ? quickSnapshot.anatomyAnchors
+          : operation.anatomy,
+        anatomyMustKnow: Array.isArray(quickSnapshot.anatomyMustKnow) && quickSnapshot.anatomyMustKnow.length > 0
+          ? quickSnapshot.anatomyMustKnow
+          : operation.anatomy,
+        contraindicationsCautions: Array.isArray(quickSnapshot.contraindicationsCautions) && quickSnapshot.contraindicationsCautions.length > 0
+          ? quickSnapshot.contraindicationsCautions
+          : operation.contraindications,
+        surgeonQuestions: Array.isArray(quickSnapshot.surgeonQuestions) && quickSnapshot.surgeonQuestions.length > 0
+          ? quickSnapshot.surgeonQuestions
+          : operation.surgeonQuestions,
+        questionCheck: Array.isArray(quickSnapshot.questionCheck) && quickSnapshot.questionCheck.length > 0
+          ? quickSnapshot.questionCheck
+          : operation.surgeonQuestions
+      };
+    }
+
+    function getGenericOperationSnapshot(operation) {
+      const enhancement = getOperationEnhancement(operation);
+      const quickSnapshot = getDeepModalSection(enhancement.quickSnapshot);
+      const whatItIs = typeof enhancement.whatItIs === "string" && enhancement.whatItIs.trim().length > 0
+        ? enhancement.whatItIs
+        : operation.shortReason;
+      const whyItIsDone = Array.isArray(enhancement.whyItIsDone) && enhancement.whyItIsDone.length > 0
+        ? enhancement.whyItIsDone
+        : [operation.shortReason];
+
+      return {
+        definition: typeof quickSnapshot.definition === "string" && quickSnapshot.definition.trim().length > 0
+          ? quickSnapshot.definition
+          : whatItIs,
+        whatItIs,
+        whyItIsDone,
+        anatomyMustKnow: Array.isArray(quickSnapshot.anatomyMustKnow) && quickSnapshot.anatomyMustKnow.length > 0
+          ? quickSnapshot.anatomyMustKnow
+          : operation.anatomy,
+        contraindicationsCautions: Array.isArray(quickSnapshot.contraindicationsCautions) && quickSnapshot.contraindicationsCautions.length > 0
+          ? quickSnapshot.contraindicationsCautions
+          : operation.contraindications,
+        surgeonQuestions: Array.isArray(quickSnapshot.surgeonQuestions) && quickSnapshot.surgeonQuestions.length > 0
+          ? quickSnapshot.surgeonQuestions
+          : operation.surgeonQuestions,
+        questionCheck: Array.isArray(quickSnapshot.questionCheck) && quickSnapshot.questionCheck.length > 0
+          ? quickSnapshot.questionCheck
+          : operation.surgeonQuestions
+      };
+    }
+
+    function renderModalResourceSection(resources, operationName) {
+      const safeResources = resources && typeof resources === "object" ? resources : {};
+      const hasVisual = Boolean(safeResources.embeddedVisual);
+      const hasLinks = Array.isArray(safeResources.links) && safeResources.links.length > 0;
+      const hasVisualNotes = Array.isArray(safeResources.visuals) && safeResources.visuals.length > 0;
+
+      if (!hasVisual && !hasLinks && !hasVisualNotes) {
+        return renderParagraph("No additional visual or resource links have been added yet for this case.");
+      }
+
+      return `
+        ${hasVisual ? renderEmbeddedVisual(safeResources.embeddedVisual, operationName) : ""}
+        ${hasLinks ? renderDeepResourceLinks(safeResources.links, operationName) : renderParagraph("No linked references have been added yet for this case.")}
+        ${hasVisualNotes ? `${renderParagraph("Visual study cues:")}${renderList(safeResources.visuals, "resources.visuals", operationName)}` : ""}
+      `;
+    }
+
+    function renderGenericOperationModal(operation) {
+      const enhancement = getOperationEnhancement(operation);
+      const snapshot = getGenericOperationSnapshot(operation);
+      const resources = getDeepModalSection(enhancement.resources);
+
+      return `
+        <div class="study-modal__overview">
+          <section class="study-modal__snapshot">
+            <div class="study-callout">
+              <h5>Quick Study Snapshot</h5>
+              ${renderParagraph(snapshot.definition)}
+            </div>
+            <div class="study-modal__snapshot-grid">
+              <section class="study-modal__snapshot-card">
+                <h4>Why It Is Done</h4>
+                ${renderList(snapshot.whyItIsDone, "whyItIsDone", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Quick Anatomy Must Know</h4>
+                ${renderList(snapshot.anatomyMustKnow, "anatomy", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Key Contraindications / Cautions</h4>
+                ${renderList(snapshot.contraindicationsCautions, "contraindications", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Questions a Surgeon May Ask</h4>
+                ${renderList(snapshot.surgeonQuestions, "surgeonQuestions", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Questions To Answer Now</h4>
+                ${renderList(snapshot.questionCheck, "questionCheck", operation.name)}
+              </section>
+            </div>
+            <div class="study-modal__overview-actions">
+              <button class="study-modal__expand-button" type="button" data-study-modal-toggle aria-expanded="false" aria-controls="study-modal-detail">Open Full Reference</button>
+              <p class="study-modal__overview-note">Open the full reference when you are ready for deeper anatomy, approach, complication, and resource review for this case.</p>
+            </div>
+          </section>
+          <div class="study-modal__detail" id="study-modal-detail" hidden>
+            <div class="operation-sections">
+              <section class="study-section">
+                <h4>What the Surgery Is</h4>
+                ${renderParagraph(snapshot.whatItIs)}
+              </section>
+              <section class="study-section">
+                <h4>Why It Is Done</h4>
+                ${renderList(snapshot.whyItIsDone, "whyItIsDone", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Quick Anatomy Must Know</h4>
+                ${renderList(operation.anatomy, "anatomy", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Key Contraindications / Cautions</h4>
+                ${renderList(operation.contraindications, "contraindications", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Approaches / Operative Variations</h4>
+                ${renderList(operation.approaches, "approaches", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Complications</h4>
+                ${renderList(operation.complications, "complications", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Questions a Surgeon May Ask</h4>
+                ${renderList(operation.surgeonQuestions, "surgeonQuestions", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Student Pearls and Common Mistakes</h4>
+                ${renderList(operation.pearls, "pearls", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>Helpful Visuals / Resources</h4>
+                ${renderModalResourceSection(resources, operation.name)}
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDeepHerniaModal(operation) {
+      const deepModal = operation.deepModal;
+      if (!deepModal) {
+        return renderOperationStudyBody(operation);
+      }
+
+      const quickSnapshot = getQuickSnapshot(operation);
+      const coreReference = getDeepModalSection(deepModal.coreReference);
+      const openRepair = getDeepModalSection(deepModal.openRepair);
+      const laparoscopicRepair = getDeepModalSection(deepModal.laparoscopicRepair);
+      const resources = getDeepModalSection(deepModal.resources);
+      const examBlock = getDeepModalSection(deepModal.examBlock);
+      const sectionTitles = {
+        core: typeof coreReference.title === "string" && coreReference.title.trim().length > 0 ? coreReference.title : "Core Inguinal-Hernia Reference",
+        open: typeof openRepair.title === "string" && openRepair.title.trim().length > 0 ? openRepair.title : "Open Inguinal Hernia Repair",
+        laparoscopic: typeof laparoscopicRepair.title === "string" && laparoscopicRepair.title.trim().length > 0 ? laparoscopicRepair.title : "Laparoscopic Inguinal Hernia Repair",
+        resources: typeof resources.title === "string" && resources.title.trim().length > 0 ? resources.title : "Visual and External Resources",
+        exam: typeof examBlock.title === "string" && examBlock.title.trim().length > 0 ? examBlock.title : "High-Density Exam and Oral Questions"
+      };
+
+      return `
+        <div class="study-modal__overview">
+          <section class="study-modal__snapshot">
+            <div class="study-callout">
+              <h5>Quick Study Snapshot</h5>
+              ${renderParagraph(quickSnapshot.definition)}
+            </div>
+            <div class="study-modal__snapshot-grid">
+              <section class="study-modal__snapshot-card">
+                <h4>Why It Gets Repaired</h4>
+                ${renderList(quickSnapshot.whyItGetsRepaired, "deepModal.quickSnapshot.whyItGetsRepaired", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Key Anatomy Anchors</h4>
+                ${renderList(quickSnapshot.anatomyAnchors, "deepModal.quickSnapshot.anatomyAnchors", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Quick Anatomy Must Know</h4>
+                ${renderList(quickSnapshot.anatomyMustKnow, "deepModal.quickSnapshot.anatomyMustKnow", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Key Contraindications / Cautions</h4>
+                ${renderList(quickSnapshot.contraindicationsCautions, "deepModal.quickSnapshot.contraindicationsCautions", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Questions A Surgeon May Ask</h4>
+                ${renderList(quickSnapshot.surgeonQuestions, "deepModal.quickSnapshot.surgeonQuestions", operation.name)}
+              </section>
+              <section class="study-modal__snapshot-card">
+                <h4>Questions To Answer Now</h4>
+                ${renderList(quickSnapshot.questionCheck, "deepModal.quickSnapshot.questionCheck", operation.name)}
+              </section>
+            </div>
+            <div class="study-modal__overview-actions">
+              <button class="study-modal__expand-button" type="button" data-study-modal-toggle aria-expanded="false" aria-controls="study-modal-detail">Open Full Reference</button>
+              <p class="study-modal__overview-note">Open the full reference when you are ready for the deeper anatomy review, open-versus-laparoscopic comparison, resource links, and dense exam block.</p>
+            </div>
+          </section>
+          <div class="study-modal__detail" id="study-modal-detail" hidden>
+            <div class="operation-sections">
+              <section class="study-section">
+                <h4>${escapeHtml(sectionTitles.core)}</h4>
+                ${renderParagraph(coreReference.intro)}
+                ${renderList(coreReference.bullets, "deepModal.coreReference.bullets", operation.name)}
+                <div class="study-callout">
+                  <h5>${escapeHtml(typeof coreReference.cautionTitle === "string" && coreReference.cautionTitle.trim().length > 0 ? coreReference.cautionTitle : "Shared Modifier")}</h5>
+                  ${renderList(coreReference.cautions, "deepModal.coreReference.cautions", operation.name)}
+                </div>
+              </section>
+              <section class="study-section">
+                <h4>${escapeHtml(sectionTitles.open)}</h4>
+                ${renderParagraph(openRepair.intro)}
+                ${renderList(openRepair.bullets, "deepModal.openRepair.bullets", operation.name)}
+                ${renderParagraph("Open-repair oral pearls:")}
+                ${renderList(openRepair.oralPearls, "deepModal.openRepair.oralPearls", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>${escapeHtml(sectionTitles.laparoscopic)}</h4>
+                ${renderParagraph(laparoscopicRepair.intro)}
+                ${renderList(laparoscopicRepair.bullets, "deepModal.laparoscopicRepair.bullets", operation.name)}
+                ${renderParagraph("Laparoscopic oral pearls:")}
+                ${renderList(laparoscopicRepair.oralPearls, "deepModal.laparoscopicRepair.oralPearls", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>${escapeHtml(sectionTitles.resources)}</h4>
+                ${renderParagraph(resources.intro)}
+                ${renderEmbeddedVisual(resources.embeddedVisual, operation.name)}
+                ${renderDeepResourceLinks(resources.links, operation.name)}
+                ${renderParagraph("Visual study cues:")}
+                ${renderList(resources.visuals, "deepModal.resources.visuals", operation.name)}
+              </section>
+              <section class="study-section">
+                <h4>${escapeHtml(sectionTitles.exam)}</h4>
+                ${renderParagraph(examBlock.intro)}
+                ${renderList(examBlock.questions, "deepModal.examBlock.questions", operation.name)}
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderModalOperationContent(operation) {
+      if (shouldUseModalExperiment(operation) && operation.deepModal) {
+        return renderDeepHerniaModal(operation);
+      }
+
+      return renderGenericOperationModal(operation);
+    }
+
+    function renderFeaturedWarnings(missingIds) {
+      if (missingIds.length === 0) {
+        return "";
+      }
+
+      return `
+        <div class="operation-card">
+          <div class="operation-sections">
+            <section class="study-section">
+              <h4>Data Warning</h4>
+              <p class="operation-summary">Featured ASC references need attention: ${escapeHtml(missingIds.join(", "))}.</p>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOperationCard(operation, options = {}) {
+      const featured = Boolean(options.featured);
+      const specialtyLabel = getOperationSpecialtyLabel(operation);
+
+      return `
+        <article class="operation-card">
+          <button class="operation-card__modal-button" type="button" data-modal-operation-id="${escapeHtml(operation.id)}">
+            <div class="operation-meta">
+              <span class="specialty-tag">${escapeHtml(specialtyLabel)}</span>
+              ${featured ? '<span class="featured-badge">Featured ASC</span>' : ""}
+            </div>
+            <h3>${escapeHtml(operation.name)}</h3>
+            <p class="operation-summary">${escapeHtml(operation.shortReason)}</p>
+            <span class="operation-card__cue">Open Study View</span>
+          </button>
+        </article>
+      `;
+    }
+
+    function renderSpecialtyJumpLinks() {
+      return `
+        <nav class="specialty-jump" aria-label="Jump to specialty">
+          ${guide.parts.a.specialties.map((specialty) => `
+            <a href="#${escapeHtml(specialtyFragmentMap.get(specialty.id))}" class="specialty-tag">${escapeHtml(specialty.name)}</a>
+          `).join("")}
+        </nav>
+      `;
+    }
+
+    function renderPartA() {
+      const part = guide.parts.a;
+      const missingFeaturedIds = [];
+      const featuredCards = part.featuredOperations
+        .map((operationId) => {
+          const operation = operationMap.get(operationId);
+          if (!operation) {
+            missingFeaturedIds.push(operationId);
+          }
+          return operation;
+        })
+        .filter(Boolean)
+        .map((operation) => renderOperationCard(operation, { featured: true }))
+        .join("");
+
+      if (missingFeaturedIds.length > 0) {
+        console.warn("Invalid featuredOperations references found:", missingFeaturedIds);
+      }
+
+      const specialtyBlocks = part.specialties.map((specialty) => {
+        const operations = guide.operations
+          .filter((operation) => operation.specialtyId === specialty.id && !featuredOperationIds.has(operation.id));
+
+        return `
+          <section class="specialty-block" id="${escapeHtml(specialtyFragmentMap.get(specialty.id))}">
+            <div class="specialty-heading">
+              <div class="specialty-tag">${escapeHtml(specialty.name)}</div>
+              <h2>${escapeHtml(specialty.name)}</h2>
+              <p class="specialty-description">${escapeHtml(specialty.description)}</p>
+            </div>
+            <div class="operation-grid">
+              ${operations.map((operation) => renderOperationCard(operation)).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      return `
+        <div class="part-header">
+          <div class="eyebrow">${escapeHtml(part.label)}</div>
+          <h2>${escapeHtml(part.title)}</h2>
+          <p class="part-intro">${escapeHtml(part.description)}</p>
+          ${renderSpecialtyJumpLinks()}
+        </div>
+        <section class="featured-block">
+          <div class="featured-header">
+            <div class="featured-badge">Featured ASC Operations</div>
+            <h2>Featured ASC Operations</h2>
+            <p class="part-intro">${escapeHtml(part.featuredIntro)}</p>
+          </div>
+          <div class="operation-grid">${featuredCards}${renderFeaturedWarnings(missingFeaturedIds)}</div>
+        </section>
+        ${specialtyBlocks}
+      `;
+    }
+
+    function renderPartB() {
+      const part = guide.parts.b;
+
+      return `
+        <div class="part-header">
+          <div class="eyebrow">${escapeHtml(part.label)}</div>
+          <h2>${escapeHtml(part.title)}</h2>
+          <p class="part-intro">${escapeHtml(part.description)}</p>
+        </div>
+        <section class="placeholder-block">
+          <div class="featured-header">
+            <div class="micro-tag">Version 1 Scope</div>
+            <h2>Future-Facing Placeholder Tracks</h2>
+            <p class="part-intro">Part B stays intentionally light while Part A remains the primary study target for current ASC preparation.</p>
+          </div>
+          <div class="placeholder-grid">
+            ${part.placeholders.map((placeholder) => `
+              <article class="placeholder-card">
+                <div class="placeholder-body">
+                  <section class="study-section">
+                    <h4>${escapeHtml(placeholder.name)}</h4>
+                    <p class="placeholder-note">${escapeHtml(placeholder.note)}</p>
+                  </section>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRegionCard(region) {
+      return `
+        <details class="operation-card anatomy-card">
+          <summary>
+            <div class="operation-meta">
+              <span class="specialty-tag">Regional Anatomy</span>
+            </div>
+            <h3>${escapeHtml(region.name)}</h3>
+            <p class="operation-summary">${escapeHtml(region.summary)}</p>
+          </summary>
+          <div class="operation-sections">
+            <section class="study-section">
+              <h4>Orientation / Landmarks</h4>
+              ${renderList(region.orientationLandmarks, "orientationLandmarks", region.name)}
+            </section>
+            <section class="study-section">
+              <h4>Bones and Joints</h4>
+              ${renderList(region.bonesJoints, "bonesJoints", region.name)}
+            </section>
+            <section class="study-section">
+              <h4>Tendons and Retinacula</h4>
+              ${renderList(region.tendonsRetinacula, "tendonsRetinacula", region.name)}
+            </section>
+            <section class="study-section">
+              <h4>Arteries and Veins</h4>
+              ${renderList(region.arteriesVeins, "arteriesVeins", region.name)}
+            </section>
+            <section class="study-section">
+              <h4>Nerves</h4>
+              ${renderList(region.nerves, "nerves", region.name)}
+            </section>
+            <section class="study-section">
+              <h4>High-Yield Surgical Cautions</h4>
+              ${renderList(region.surgicalCautions, "surgicalCautions", region.name)}
+            </section>
+          </div>
+        </details>
+      `;
+    }
+
+    function renderPartC() {
+      const part = guide.parts.c;
+
+      return `
+        <div class="part-header">
+          <div class="eyebrow">${escapeHtml(part.label)}</div>
+          <h2>${escapeHtml(part.title)}</h2>
+          <p class="part-intro">${escapeHtml(part.description)}</p>
+        </div>
+        <section class="featured-block">
+          <div class="featured-header">
+            <div class="micro-tag">Foot and Ankle Atlas</div>
+            <h2>Regional Foot and Ankle Review</h2>
+            <p class="part-intro">${escapeHtml(part.intro)}</p>
+          </div>
+          <div class="operation-grid">
+            ${part.regions.map((region) => renderRegionCard(region)).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function populateTabs() {
+      const tabs = Array.from(document.querySelectorAll(".switch"));
+      tabs.forEach((tab) => {
+        const part = guide.parts[tab.dataset.part];
+        tab.innerHTML = `
+          <strong>${escapeHtml(part.label)}</strong>
+          <span class="switch-title">${escapeHtml(part.title)}</span>
+          <span class="switch-description">${escapeHtml(part.description)}</span>
+        `;
+      });
+      return tabs;
+    }
+
+    function wireTabs(tabs) {
+      const panels = {
+        a: document.getElementById("panel-a"),
+        b: document.getElementById("panel-b"),
+        c: document.getElementById("panel-c")
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const nextPart = tab.dataset.part;
+
+          tabs.forEach((button) => {
+            const active = button.dataset.part === nextPart;
+            button.classList.toggle("active", active);
+            button.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+
+          Object.entries(panels).forEach(([partId, panel]) => {
+            panel.hidden = partId !== nextPart;
+          });
+        });
+      });
+    }
+
+    function getFocusableModalElements(modal) {
+      return Array.from(
+        modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      ).filter((element) => !element.disabled && !element.hidden && element.getAttribute("aria-hidden") !== "true");
+    }
+
+    function setModalBackgroundIsolation(active) {
+      const shell = document.querySelector(".shell");
+      if (!shell) {
+        return;
+      }
+
+      if (active) {
+        shell.inert = true;
+        shell.setAttribute("aria-hidden", "true");
+        return;
+      }
+
+      shell.inert = false;
+      shell.removeAttribute("aria-hidden");
+    }
+
+    function getModalSummaryText(operation) {
+      if (typeof operation.deepModal?.quickSnapshot?.definition === "string" && operation.deepModal.quickSnapshot.definition.trim().length > 0) {
+        return operation.deepModal.quickSnapshot.definition;
+      }
+
+      const enhancement = getOperationEnhancement(operation);
+      if (typeof enhancement.quickSnapshot?.definition === "string" && enhancement.quickSnapshot.definition.trim().length > 0) {
+        return enhancement.quickSnapshot.definition;
+      }
+
+      if (typeof enhancement.whatItIs === "string" && enhancement.whatItIs.trim().length > 0) {
+        return enhancement.whatItIs;
+      }
+
+      return operation.shortReason;
+    }
+
+    function applyModalOperationContent(operation) {
+      const modalMeta = document.getElementById("study-modal-meta");
+      const modalTitle = document.getElementById("study-modal-title");
+      const modalSummary = document.getElementById("study-modal-summary");
+      const modalContent = document.getElementById("study-modal-content");
+      const specialtyLabel = getOperationSpecialtyLabel(operation);
+      const featuredBadge = featuredOperationIds.has(operation.id)
+        ? '<span class="featured-badge">Featured ASC</span>'
+        : "";
+
+      modalMeta.innerHTML = `
+        <span class="specialty-tag">${escapeHtml(specialtyLabel)}</span>
+        ${featuredBadge}
+      `;
+      modalTitle.textContent = operation.name;
+      modalSummary.textContent = getModalSummaryText(operation);
+      modalContent.innerHTML = renderModalOperationContent(operation);
+      wireModalDetailToggle(modalContent);
+      modalContent.querySelectorAll("[data-study-visual-image]").forEach((image) => {
+        image.addEventListener("error", () => {
+          const visual = image.closest(".study-visual");
+          const fallback = visual?.querySelector("[data-study-visual-fallback]");
+          if (fallback) {
+            fallback.classList.add("is-visible");
+          }
+          image.style.display = "none";
+        }, { once: true });
+      });
+    }
+
+    function wireModalDetailToggle(container) {
+      const toggle = container.querySelector("[data-study-modal-toggle]");
+      const detail = container.querySelector("#study-modal-detail");
+      if (!toggle || !detail) {
+        return;
+      }
+
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        if (expanded) {
+          detail.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "Open Full Reference";
+          toggle.focus();
+          return;
+        }
+
+        detail.hidden = false;
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.textContent = "Hide Full Reference";
+        detail.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function openStudyModal(operationId, trigger) {
+      const operation = operationMap.get(operationId);
+      if (!operation || !shouldUseModalExperiment(operation)) {
+        return;
+      }
+
+      const modal = document.getElementById("study-modal");
+      const closeButton = modal.querySelector("[data-study-modal-close]");
+      modalLastTrigger = trigger || document.activeElement;
+      applyModalOperationContent(operation);
+      setModalBackgroundIsolation(true);
+      modal.hidden = false;
+      document.body.classList.add("modal-open");
+      closeButton.focus();
+    }
+
+    function closeStudyModal() {
+      const modal = document.getElementById("study-modal");
+      const modalMeta = document.getElementById("study-modal-meta");
+      const modalTitle = document.getElementById("study-modal-title");
+      const modalSummary = document.getElementById("study-modal-summary");
+      const modalContent = document.getElementById("study-modal-content");
+      modal.hidden = true;
+      modalMeta.innerHTML = "";
+      modalTitle.textContent = "";
+      modalSummary.textContent = "";
+      modalContent.innerHTML = "";
+      setModalBackgroundIsolation(false);
+      document.body.classList.remove("modal-open");
+      if (modalLastTrigger && typeof modalLastTrigger.focus === "function") {
+        modalLastTrigger.focus();
+      }
+      modalLastTrigger = null;
+    }
+
+    function wireModalExperiment() {
+      document.querySelectorAll("[data-modal-operation-id]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          openStudyModal(trigger.dataset.modalOperationId, trigger);
+        });
+      });
+
+      const modal = document.getElementById("study-modal");
+      const closeButton = modal.querySelector("[data-study-modal-close]");
+      const overlay = modal.querySelector("[data-study-modal-overlay]");
+      const dialog = modal.querySelector(".study-modal__dialog");
+
+      closeButton.addEventListener("click", closeStudyModal);
+      overlay.addEventListener("click", closeStudyModal);
+
+      document.addEventListener("keydown", (event) => {
+        if (modal.hidden) {
+          return;
+        }
+
+        if (event.key === "Tab") {
+          const focusableElements = getFocusableModalElements(modal);
+          const firstElement = focusableElements[0] || dialog;
+          const lastElement = focusableElements[focusableElements.length - 1] || dialog;
+          const activeElement = document.activeElement;
+          const activeIndex = focusableElements.indexOf(activeElement);
+
+          if (focusableElements.length === 0) {
+            event.preventDefault();
+            dialog.focus();
+            return;
+          }
+
+          if (!modal.contains(activeElement) || activeElement === dialog || activeIndex === -1) {
+            event.preventDefault();
+            (event.shiftKey ? lastElement : firstElement).focus();
+            return;
+          }
+
+          if (event.shiftKey && activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+            return;
+          }
+
+          if (!event.shiftKey && activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+            return;
+          }
+        }
+
+        if (event.key === "Escape" && !modal.hidden) {
+          closeStudyModal();
+        }
+      });
+    }
+
+    document.getElementById("guide-title").textContent = guide.title;
+    document.getElementById("guide-subtitle").textContent = guide.subtitle;
+    document.getElementById("panel-a").innerHTML = renderPartA();
+    document.getElementById("panel-b").innerHTML = renderPartB();
+    document.getElementById("panel-c").innerHTML = renderPartC();
+    wireTabs(populateTabs());
+    wireModalExperiment();
+  </script>
+</body>
+</html>
