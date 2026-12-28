@@ -26,11 +26,23 @@ body { padding: clamp(0rem, 2vw, 1.5rem); }
 
 .hero p { max-width: 65ch; }
 
-.related-guide {
-  display: inline-block;
-  margin-top: .55rem;
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-top: .35rem;
+}
+
+.guide-links a,
+.study-reference a {
   color: var(--support);
   text-underline-offset: .15em;
+}
+
+.guide-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
 }
 
 .switcher {
@@ -38,6 +50,7 @@ body { padding: clamp(0rem, 2vw, 1.5rem); }
   flex-wrap: wrap;
   gap: .4rem;
   padding-block: .9rem 0;
+  padding-inline: 30px;
 }
 
 .switch {
@@ -79,6 +92,56 @@ summary:focus-visible {
 }
 
 .content { padding-top: .75rem; }
+
+.study-reference {
+  margin-top: 1.75rem;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.55;
+  scroll-margin-top: 1rem;
+}
+
+.study-reference h2 { margin: 0 0 .35rem; }
+
+.study-reference > p,
+.study-strategy-list { max-width: 68ch; }
+
+.study-reference > p { margin: .35rem 0; }
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .75rem 1.5rem;
+  max-width: 58rem;
+  margin: .8rem 0;
+}
+
+.glossary-group h3 { margin: .8rem 0 .3rem; }
+.glossary-group dl { margin: 0; }
+
+.glossary-group dl > div {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr);
+  gap: .5rem;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.glossary-group dt { font-weight: 750; }
+.glossary-group dd { margin: 0; }
+
+.study-sources summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: .55rem;
+  cursor: pointer;
+}
+
+.study-sources ul,
+.study-strategy-list { padding-inline-start: 1.25rem; }
+
+.study-strategy-list li + li { margin-top: .65rem; }
+.study-method-source { font-size: .875rem; }
 
 .part-panel { border-radius: .75rem; }
 .part-header { padding-block: .9rem 1rem; }
@@ -200,6 +263,10 @@ summary:focus-visible {
 .study-modal__content .study-modal__summary {
   max-width: 70ch;
   padding-right: 0;
+}
+
+@media (max-width: 900px) {
+  .switcher { padding-inline: 16px; }
 }
 
 @media (max-width: 640px) {

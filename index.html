@@ -645,7 +645,11 @@
       <img class="guide-logo" src="./surgprep-logo.png" width="356" height="72" alt="SurgPrep">
       <h1 id="guide-title" tabindex="-1">Student Cheat Sheet</h1>
       <p>Find a procedure before your case or review regional foot and ankle anatomy.</p>
-      <a class="related-guide" href="https://johnfrkane.github.io/surgpreps-pcse-study-guide/">PCSE skills study guide</a>
+      <nav class="guide-links" aria-label="Study resources">
+        <a href="#abbreviations">Abbreviations</a>
+        <a href="#study-strategies">Study strategies</a>
+        <a href="https://johnfrkane.github.io/surgpreps-pcse-study-guide/">PCSE guide</a>
+      </nav>
     </header>
 
     <div class="switcher" role="tablist" aria-label="Study areas" hidden>
@@ -659,6 +663,63 @@
       <section class="part-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" hidden></section>
       <section class="part-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden></section>
       <section class="part-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden></section>
+
+      <section class="study-reference" id="abbreviations" aria-labelledby="abbreviations-title" tabindex="-1">
+        <h2 id="abbreviations-title">Abbreviations</h2>
+        <p>Use the full term when explaining a case. If shorthand is unfamiliar or could mean more than one thing, ask your instructor what it means in that context.</p>
+        <div class="glossary-grid">
+          <div class="glossary-group">
+            <h3>Study setting</h3>
+            <dl>
+              <div><dt>ASC</dt><dd>Ambulatory surgical center</dd></div>
+              <div><dt>OR</dt><dd>Operating room</dd></div>
+              <div><dt>PCSE</dt><dd>Pre-Clinical Skill Evaluation</dd></div>
+            </dl>
+            <h3>Inguinal hernia repair</h3>
+            <dl>
+              <div><dt>TEP</dt><dd>Totally extraperitoneal repair</dd></div>
+              <div><dt>TAPP</dt><dd>Transabdominal preperitoneal repair</dd></div>
+            </dl>
+          </div>
+          <div class="glossary-group">
+            <h3>Endoscopy and biliary surgery</h3>
+            <dl>
+              <div><dt>GI</dt><dd>Gastrointestinal</dd></div>
+              <div><dt>EGD</dt><dd>Esophagogastroduodenoscopy, also called upper GI endoscopy</dd></div>
+              <div><dt>ERCP</dt><dd>Endoscopic retrograde cholangiopancreatography</dd></div>
+              <div><dt>IOC</dt><dd>Intraoperative cholangiography, or intraoperative cholangiogram in a case title</dd></div>
+              <div><dt>CBD</dt><dd>Common bile duct</dd></div>
+              <div><dt>CVS</dt><dd>Critical view of safety</dd></div>
+            </dl>
+            <h3>Foot and ankle</h3>
+            <dl>
+              <div><dt>MTP</dt><dd>Metatarsophalangeal joint</dd></div>
+              <div><dt>TMT</dt><dd>Tarsometatarsal joint</dd></div>
+            </dl>
+          </div>
+        </div>
+        <details class="study-sources">
+          <summary>Glossary sources</summary>
+          <ul>
+            <li><a href="https://www.cms.gov/medicare/health-safety-standards/certification-compliance/ambulatory-surgery-centers">CMS on ambulatory surgical centers</a></li>
+            <li>NIDDK on <a href="https://www.niddk.nih.gov/health-information/diagnostic-tests/upper-gi-endoscopy">upper GI endoscopy</a> and <a href="https://www.niddk.nih.gov/health-information/diagnostic-tests/endoscopic-retrograde-cholangiopancreatography">ERCP</a></li>
+            <li><a href="https://www.sages.org/publications/guidelines/guidelines-for-the-use-of-intraoperative-imaging-of-the-cbd/">SAGES glossary of biliary imaging terms</a></li>
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9197412/">The Preperitoneal Space in Hernia Repair</a></li>
+            <li>AAOS on <a href="https://www.orthoinfo.org/bodypart/foot-ankle/bunions/">the first MTP joint</a> and <a href="https://www.orthoinfo.org/bodypart/foot-ankle/lisfranc-midfoot-injury/">the Lisfranc joint complex</a></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="study-reference" id="study-strategies" aria-labelledby="study-strategies-title" tabindex="-1">
+        <h2 id="study-strategies-title">Study strategies</h2>
+        <ol class="study-strategy-list">
+          <li><strong>Before the case, give yourself five minutes.</strong> Open the assigned case card. Say the full procedure name, why it is done, two landmarks you want to recognize, and one complication you want to understand.</li>
+          <li><strong>Answer before you look.</strong> Try two questions from <em>Questions a Surgeon May Ask</em> aloud. Check the card afterward and write down one thing you missed.</li>
+          <li><strong>Draw it from memory.</strong> Sketch the region, label two or three landmarks, then check the guide. For example, the <a href="#case-lap-open-bilateral-inguinal-hernia" data-modal-operation-id="lap-open-bilateral-inguinal-hernia">Inguinal Hernia Repair</a> card lets you compare the open and laparoscopic views.</li>
+          <li><strong>Debrief and revisit.</strong> After the case, record one thing you recognized and one question to ask your instructor. Leave out patient identifiers. Answer the question again from memory the next day and later that week.</li>
+        </ol>
+        <p class="study-method-source"><a href="https://ies.ed.gov/ncee/wwc/PracticeGuide/1">Study methods from the Institute of Education Sciences</a></p>
+      </section>
     </main>
   </div>
 
@@ -1176,7 +1237,7 @@
       return `
         <div class="part-header">
           <label class="search-label" for="case-search">Find a procedure</label>
-          <input type="search" id="case-search" placeholder="Try hernia or colonoscopy" autocomplete="off">
+          <input type="search" id="case-search" placeholder="Try hernia, EGD, or IOC" autocomplete="off">
           <p id="search-status" class="search-status" role="status"></p>
           <details class="specialty-picker" open>
             <summary>Browse by specialty</summary>
@@ -1325,14 +1386,23 @@
       mobile.addEventListener("change", setPickerLayout);
       const cards = [...document.querySelectorAll("#panel-a .specialty-block [data-operation-card]")];
       const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const searchEntries = cards.map((card) => {
+        const operation = operationMap.get(card.dataset.operationCard);
+        const text = normalize([
+          operation.name,
+          operation.shortReason,
+          getOperationSpecialtyLabel(operation),
+          operation.id,
+          operation.studyTerms ?? ""
+        ].join(" "));
+        return { card, text };
+      });
 
       const update = () => {
         const query = normalize(search.value);
         const terms = query ? query.split(" ") : [];
         let visible = 0;
-        cards.forEach((card) => {
-          const operation = operationMap.get(card.dataset.operationCard);
-          const text = normalize(`${operation.name} ${operation.shortReason} ${getOperationSpecialtyLabel(operation)}`);
+        searchEntries.forEach(({ card, text }) => {
           const matches = terms.every((term) => text.includes(term));
           card.hidden = !matches;
           if (matches) visible += 1;
@@ -1475,15 +1545,18 @@
       modalContent.innerHTML = "";
       setModalBackgroundIsolation(false);
       document.body.classList.remove("modal-open");
-      if (modalLastTrigger && typeof modalLastTrigger.focus === "function") {
-        modalLastTrigger.focus();
-      }
+      const trigger = modalLastTrigger;
       modalLastTrigger = null;
+      requestAnimationFrame(() => {
+        if (modal.hidden && trigger?.isConnected) trigger.focus({ preventScroll: true });
+      });
     }
 
     function syncLocation() {
       const hash = location.hash.slice(1);
-      showPart(hash === "part-b" ? "b" : hash === "part-c" ? "c" : "a");
+      if (hash !== "abbreviations" && hash !== "study-strategies") {
+        showPart(hash === "part-b" ? "b" : hash === "part-c" ? "c" : "a");
+      }
       const caseId = hash.startsWith("case-") ? hash.slice(5) : "";
       if (operationMap.has(caseId)) {
         if (modal.dataset.caseId !== caseId) openStudyModal(caseId);
@@ -1493,10 +1566,10 @@
     }
 
     function dismissCase() {
-      closeStudyModal();
       if (history.state?.openedStudyCase) {
         history.back();
       } else {
+        closeStudyModal();
         history.replaceState(null, "", location.pathname + location.search);
       }
     }
@@ -1573,7 +1646,12 @@
       wireTabs();
       wireCaseSearch();
       wireCaseLinks();
+      showPart("a");
       syncLocation();
+      window.addEventListener("load", () => {
+        const reference = document.getElementById(location.hash.slice(1));
+        if (reference?.classList.contains("study-reference")) reference.scrollIntoView();
+      }, { once: true });
     } else {
       dataStatus.firstChild.textContent = "The case list could not load. ";
     }

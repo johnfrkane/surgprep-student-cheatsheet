@@ -260,6 +260,7 @@ window.STUDY_GUIDE_DATA = {
   operations: [
     {
       id: "lap-open-bilateral-inguinal-hernia",
+      studyTerms: "TEP TAPP",
       specialtyId: "general-surgery",
       name: "Inguinal Hernia Repair",
       shortReason: "Reference-first review of groin hernia anatomy, incarceration urgency, and how open versus laparoscopic repair plans are chosen.",
@@ -577,6 +578,7 @@ window.STUDY_GUIDE_DATA = {
     },
     {
       id: "lap-open-cholecystectomy-ioc",
+      studyTerms: "CBD CVS",
       specialtyId: "general-surgery",
       name: "Laparoscopic or Open Cholecystectomy with Possible Intraoperative Cholangiogram",
       shortReason: "Removes the gallbladder for symptomatic gallbladder disease while evaluating biliary anatomy when needed.",
@@ -987,6 +989,7 @@ window.STUDY_GUIDE_DATA = {
     },
     {
       id: "lisfranc-fracture-repair",
+      studyTerms: "TMT",
       specialtyId: "foot-ankle-podiatry",
       name: "Lisfranc Fracture Repair",
       shortReason: "Stabilizes a midfoot injury to restore alignment and protect long-term foot function.",
@@ -1025,6 +1028,7 @@ window.STUDY_GUIDE_DATA = {
     },
     {
       id: "bunionectomy",
+      studyTerms: "MTP",
       specialtyId: "foot-ankle-podiatry",
       name: "Bunionectomy (Different Types)",
       shortReason: "Corrects hallux valgus deformity to improve pain, alignment, and first-ray function.",
