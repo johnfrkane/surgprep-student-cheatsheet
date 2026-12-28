@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SurgPrep Student Surgical Knowledge Cheatsheet</title>
+  <title>SurgPrep Student Cheat Sheet</title>
   <style>
     :root {
       --ink: #14213d;
@@ -12,7 +12,7 @@
       --card: rgba(255, 255, 255, 0.95);
       --line: rgba(20, 33, 61, 0.14);
       --shadow: 0 24px 60px rgba(20, 33, 61, 0.12);
-      --accent: #e8581a;
+      --accent: #a33b12;
       --accent-soft: rgba(232, 88, 26, 0.12);
       --support: #0f766e;
       --support-soft: rgba(15, 118, 110, 0.12);
@@ -106,83 +106,6 @@
       margin: 0;
       color: var(--muted);
       line-height: 1.65;
-    }
-
-    .switcher {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 18px 30px 0;
-    }
-
-    .switch {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: 18px;
-      padding: 15px 18px;
-      min-width: 280px;
-      text-align: left;
-      font: inherit;
-      color: var(--ink);
-      background: #fff;
-      cursor: pointer;
-      transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease, background 140ms ease;
-      box-shadow: 0 0 0 4px rgba(34, 114, 255, 0.08), inset 0 0 0 1px rgba(20, 33, 61, 0.05);
-    }
-
-    .switch:hover,
-    .switch:focus-visible {
-      transform: translateY(-1px);
-      border-color: rgba(20, 33, 61, 0.12);
-      box-shadow: 0 0 0 5px rgba(34, 114, 255, 0.14), inset 0 0 0 1px rgba(20, 33, 61, 0.08);
-      outline: none;
-    }
-
-    .switch strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 1rem;
-    }
-
-    .switch .switch-title {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .switch .switch-description {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .switch[data-part="a"] {
-      background: linear-gradient(180deg, #fff, rgba(232, 88, 26, 0.04));
-    }
-
-    .switch[data-part="b"] {
-      background: linear-gradient(180deg, #fff, rgba(15, 118, 110, 0.04));
-    }
-
-    .switch[data-part="c"] {
-      background: linear-gradient(180deg, #fff, rgba(20, 33, 61, 0.04));
-    }
-
-    .switch.active[data-part="a"] {
-      border-color: rgba(232, 88, 26, 0.32);
-      background: linear-gradient(180deg, #fff, var(--accent-soft));
-    }
-
-    .switch.active[data-part="b"] {
-      border-color: rgba(15, 118, 110, 0.34);
-      background: linear-gradient(180deg, #fff, var(--support-soft));
-    }
-
-    .switch.active[data-part="c"] {
-      border-color: rgba(20, 33, 61, 0.22);
-      background: linear-gradient(180deg, #fff, rgba(20, 33, 61, 0.08));
     }
 
     .content {
@@ -292,23 +215,10 @@
       display: none;
     }
 
-    .operation-card__modal-button,
     .study-modal__close {
       font: inherit;
     }
 
-    .operation-card__modal-button {
-      appearance: none;
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      text-align: left;
-      cursor: pointer;
-      padding: 18px;
-    }
-
-    .operation-card__modal-button:focus-visible,
     .study-modal__close:focus-visible {
       outline: 3px solid rgba(34, 114, 255, 0.28);
       outline-offset: 3px;
@@ -455,17 +365,6 @@
     .study-visual__fallback a {
       color: var(--deep);
       font-weight: 700;
-    }
-
-    .operation-card__cue {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 14px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
     }
 
     body.modal-open {
@@ -681,18 +580,6 @@
         padding-top: 22px;
       }
 
-      .switcher {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .switch {
-        min-width: 0;
-        width: 100%;
-        padding: 13px 12px;
-      }
-
       h1 {
         font-size: clamp(1.65rem, 7vw, 2.35rem);
       }
@@ -725,10 +612,6 @@
     }
 
     @media (max-width: 640px) {
-      .switcher {
-        grid-template-columns: 1fr;
-      }
-
       .study-modal {
         padding: 8px;
         align-items: stretch;
@@ -754,26 +637,28 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./reference.css">
 </head>
 <body>
   <div class="shell">
     <header class="hero">
-      <div class="eyebrow">SurgPrep Study Guide</div>
-      <h1 id="guide-title">SurgPrep Student Surgical Knowledge Cheatsheet</h1>
-      <p id="guide-subtitle"></p>
+      <h1 id="guide-title" tabindex="-1">SurgPrep Student Cheat Sheet</h1>
+      <p>Find a procedure before your case or review regional foot and ankle anatomy.</p>
+      <a class="related-guide" href="https://johnfrkane.github.io/surgpreps-pcse-study-guide/">PCSE skills study guide</a>
     </header>
 
-    <div class="switcher" aria-label="Study guide parts">
-      <button class="switch active" type="button" aria-pressed="true" aria-controls="panel-a" id="tab-a" data-part="a"></button>
-      <button class="switch" type="button" aria-pressed="false" aria-controls="panel-b" id="tab-b" data-part="b"></button>
-      <button class="switch" type="button" aria-pressed="false" aria-controls="panel-c" id="tab-c" data-part="c"></button>
+    <div class="switcher" role="tablist" aria-label="Study areas" hidden>
+      <button class="switch active" type="button" role="tab" aria-selected="true" aria-controls="panel-a" id="tab-a" data-part="a"><span>Part A</span> Operations</button>
+      <button class="switch" type="button" role="tab" aria-selected="false" aria-controls="panel-b" id="tab-b" data-part="b" tabindex="-1"><span>Part B</span> Upcoming topics</button>
+      <button class="switch" type="button" role="tab" aria-selected="false" aria-controls="panel-c" id="tab-c" data-part="c" tabindex="-1"><span>Part C</span> Regional anatomy</button>
     </div>
 
-    <div class="content">
-      <section class="part-panel" id="panel-a" aria-labelledby="tab-a"></section>
-      <section class="part-panel" id="panel-b" aria-labelledby="tab-b" hidden></section>
-      <section class="part-panel" id="panel-c" aria-labelledby="tab-c" hidden></section>
-    </div>
+    <main class="content">
+      <p id="study-data-status" class="part-intro">The case list needs JavaScript. If it does not appear, <a href="./">reload the guide</a>.</p>
+      <section class="part-panel" id="panel-a" role="tabpanel" aria-labelledby="tab-a" hidden></section>
+      <section class="part-panel" id="panel-b" role="tabpanel" aria-labelledby="tab-b" tabindex="0" hidden></section>
+      <section class="part-panel" id="panel-c" role="tabpanel" aria-labelledby="tab-c" hidden></section>
+    </main>
   </div>
 
   <div class="study-modal" id="study-modal" hidden>
@@ -794,14 +679,18 @@
   <script src="./study-data.js"></script>
   <script>
     const guide = window.STUDY_GUIDE_DATA;
-    const operationMap = new Map(guide.operations.map((operation) => [operation.id, operation]));
-    const specialtyMap = new Map(guide.parts.a.specialties.map((specialty) => [specialty.id, specialty]));
-    const operationEnhancementMap = guide.operationModalEnhancements || {};
-    const featuredOperationIds = new Set(guide.parts.a.featuredOperations);
+    const operations = guide?.operations ?? [];
+    const specialties = guide?.parts.a.specialties ?? [];
+    const operationMap = new Map(operations.map((operation) => [operation.id, operation]));
+    const specialtyMap = new Map(specialties.map((specialty) => [specialty.id, specialty]));
+    const operationEnhancementMap = guide?.operationModalEnhancements ?? {};
+    const featuredOperationIds = new Set(guide?.parts.a.featuredOperations);
     const specialtyFragmentMap = new Map(
-      guide.parts.a.specialties.map((specialty) => [specialty.id, toFragmentId(specialty.id)])
+      specialties.map((specialty) => [specialty.id, toFragmentId(specialty.id)])
     );
     let modalLastTrigger = null;
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const modal = document.getElementById("study-modal");
 
     function escapeHtml(value) {
       return String(value)
@@ -957,9 +846,6 @@
     function getQuickSnapshot(operation) {
       const quickSnapshot = getDeepModalSection(operation.deepModal?.quickSnapshot);
       return {
-        definition: typeof quickSnapshot.definition === "string" && quickSnapshot.definition.trim().length > 0
-          ? quickSnapshot.definition
-          : operation.shortReason,
         whyItGetsRepaired: Array.isArray(quickSnapshot.whyItGetsRepaired) && quickSnapshot.whyItGetsRepaired.length > 0
           ? quickSnapshot.whyItGetsRepaired
           : operation.approaches,
@@ -992,9 +878,6 @@
         : [operation.shortReason];
 
       return {
-        definition: typeof quickSnapshot.definition === "string" && quickSnapshot.definition.trim().length > 0
-          ? quickSnapshot.definition
-          : whatItIs,
         whatItIs,
         whyItIsDone,
         anatomyMustKnow: Array.isArray(quickSnapshot.anatomyMustKnow) && quickSnapshot.anatomyMustKnow.length > 0
@@ -1036,11 +919,7 @@
 
       return `
         <div class="study-modal__overview">
-          <section class="study-modal__snapshot">
-            <div class="study-callout">
-              <h5>Quick Study Snapshot</h5>
-              ${renderParagraph(snapshot.definition)}
-            </div>
+          <section class="study-modal__snapshot" aria-label="Quick study snapshot">
             <div class="study-modal__snapshot-grid">
               <section class="study-modal__snapshot-card">
                 <h4>Why It Is Done</h4>
@@ -1134,11 +1013,7 @@
 
       return `
         <div class="study-modal__overview">
-          <section class="study-modal__snapshot">
-            <div class="study-callout">
-              <h5>Quick Study Snapshot</h5>
-              ${renderParagraph(quickSnapshot.definition)}
-            </div>
+          <section class="study-modal__snapshot" aria-label="Quick study snapshot">
             <div class="study-modal__snapshot-grid">
               <section class="study-modal__snapshot-card">
                 <h4>Why It Gets Repaired</h4>
@@ -1244,16 +1119,10 @@
       const specialtyLabel = getOperationSpecialtyLabel(operation);
 
       return `
-        <article class="operation-card">
-          <button class="operation-card__modal-button" type="button" data-modal-operation-id="${escapeHtml(operation.id)}">
-            <div class="operation-meta">
-              <span class="specialty-tag">${escapeHtml(specialtyLabel)}</span>
-              ${featured ? '<span class="featured-badge">Featured ASC</span>' : ""}
-            </div>
-            <h3>${escapeHtml(operation.name)}</h3>
-            <p class="operation-summary">${escapeHtml(operation.shortReason)}</p>
-            <span class="operation-card__cue">Open Study View</span>
-          </button>
+        <article class="operation-card" data-operation-card="${escapeHtml(operation.id)}">
+          <h3><a class="operation-card__link" href="#case-${escapeHtml(operation.id)}" data-modal-operation-id="${escapeHtml(operation.id)}">${escapeHtml(operation.name)}</a></h3>
+          <p class="operation-summary">${escapeHtml(operation.shortReason)}</p>
+          ${featured ? `<span class="operation-specialty">${escapeHtml(specialtyLabel)}</span>` : ""}
         </article>
       `;
     }
@@ -1288,13 +1157,11 @@
       }
 
       const specialtyBlocks = part.specialties.map((specialty) => {
-        const operations = guide.operations
-          .filter((operation) => operation.specialtyId === specialty.id && !featuredOperationIds.has(operation.id));
+        const operations = guide.operations.filter((operation) => operation.specialtyId === specialty.id);
 
         return `
           <section class="specialty-block" id="${escapeHtml(specialtyFragmentMap.get(specialty.id))}">
             <div class="specialty-heading">
-              <div class="specialty-tag">${escapeHtml(specialty.name)}</div>
               <h2>${escapeHtml(specialty.name)}</h2>
               <p class="specialty-description">${escapeHtml(specialty.description)}</p>
             </div>
@@ -1307,16 +1174,18 @@
 
       return `
         <div class="part-header">
-          <div class="eyebrow">${escapeHtml(part.label)}</div>
-          <h2>${escapeHtml(part.title)}</h2>
-          <p class="part-intro">${escapeHtml(part.description)}</p>
-          ${renderSpecialtyJumpLinks()}
+          <label class="search-label" for="case-search">Find a procedure</label>
+          <input type="search" id="case-search" placeholder="Try hernia or colonoscopy" autocomplete="off">
+          <p id="search-status" class="search-status" role="status"></p>
+          <details class="specialty-picker" open>
+            <summary>Browse by specialty</summary>
+            ${renderSpecialtyJumpLinks()}
+          </details>
         </div>
-        <section class="featured-block">
+        <section class="featured-block" id="featured-cases">
           <div class="featured-header">
-            <div class="featured-badge">Featured ASC Operations</div>
-            <h2>Featured ASC Operations</h2>
-            <p class="part-intro">${escapeHtml(part.featuredIntro)}</p>
+            <h2>Start with these cases</h2>
+            <p class="part-intro">Common operations at an ambulatory surgery center (ASC).</p>
           </div>
           <div class="operation-grid">${featuredCards}${renderFeaturedWarnings(missingFeaturedIds)}</div>
         </section>
@@ -1329,16 +1198,10 @@
 
       return `
         <div class="part-header">
-          <div class="eyebrow">${escapeHtml(part.label)}</div>
-          <h2>${escapeHtml(part.title)}</h2>
-          <p class="part-intro">${escapeHtml(part.description)}</p>
+          <h2>Upcoming surgery topics</h2>
+          <p class="part-intro">Future topics planned for Part B. Find the available procedure cards in Part A.</p>
         </div>
         <section class="placeholder-block">
-          <div class="featured-header">
-            <div class="micro-tag">Version 1 Scope</div>
-            <h2>Future-Facing Placeholder Tracks</h2>
-            <p class="part-intro">Part B stays intentionally light while Part A remains the primary study target for current ASC preparation.</p>
-          </div>
           <div class="placeholder-grid">
             ${part.placeholders.map((placeholder) => `
               <article class="placeholder-card">
@@ -1400,14 +1263,12 @@
 
       return `
         <div class="part-header">
-          <div class="eyebrow">${escapeHtml(part.label)}</div>
           <h2>${escapeHtml(part.title)}</h2>
           <p class="part-intro">${escapeHtml(part.description)}</p>
         </div>
         <section class="featured-block">
           <div class="featured-header">
-            <div class="micro-tag">Foot and Ankle Atlas</div>
-            <h2>Regional Foot and Ankle Review</h2>
+            <h3>Foot and ankle regions</h3>
             <p class="part-intro">${escapeHtml(part.intro)}</p>
           </div>
           <div class="operation-grid">
@@ -1417,47 +1278,83 @@
       `;
     }
 
-    function populateTabs() {
-      const tabs = Array.from(document.querySelectorAll(".switch"));
+    function showPart(partId) {
       tabs.forEach((tab) => {
-        const part = guide.parts[tab.dataset.part];
-        tab.innerHTML = `
-          <strong>${escapeHtml(part.label)}</strong>
-          <span class="switch-title">${escapeHtml(part.title)}</span>
-          <span class="switch-description">${escapeHtml(part.description)}</span>
-        `;
+        const active = tab.dataset.part === partId;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
       });
-      return tabs;
     }
 
-    function wireTabs(tabs) {
-      const panels = {
-        a: document.getElementById("panel-a"),
-        b: document.getElementById("panel-b"),
-        c: document.getElementById("panel-c")
-      };
-
-      tabs.forEach((tab) => {
+    function wireTabs() {
+      tabs.forEach((tab, index) => {
         tab.addEventListener("click", () => {
-          const nextPart = tab.dataset.part;
+          const hash = tab.dataset.part === "a" ? "#part-a" : `#part-${tab.dataset.part}`;
+          if (location.hash !== hash) history.pushState(null, "", hash);
+          showPart(tab.dataset.part);
+        });
 
-          tabs.forEach((button) => {
-            const active = button.dataset.part === nextPart;
-            button.classList.toggle("active", active);
-            button.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-
-          Object.entries(panels).forEach(([partId, panel]) => {
-            panel.hidden = partId !== nextPart;
-          });
+        tab.addEventListener("keydown", (event) => {
+          const keys = {
+            ArrowLeft: (index + tabs.length - 1) % tabs.length,
+            ArrowRight: (index + 1) % tabs.length,
+            Home: 0,
+            End: tabs.length - 1
+          };
+          if (!(event.key in keys)) return;
+          event.preventDefault();
+          const next = tabs[keys[event.key]];
+          next.focus();
+          next.click();
         });
       });
+    }
+
+    function wireCaseSearch() {
+      const search = document.getElementById("case-search");
+      const status = document.getElementById("search-status");
+      const featured = document.getElementById("featured-cases");
+      const sections = [...document.querySelectorAll("#panel-a .specialty-block")];
+      const specialtyPicker = document.querySelector(".specialty-picker");
+      const mobile = matchMedia("(max-width: 640px)");
+      const setPickerLayout = () => { specialtyPicker.open = !mobile.matches; };
+      setPickerLayout();
+      mobile.addEventListener("change", setPickerLayout);
+      const cards = [...document.querySelectorAll("#panel-a .specialty-block [data-operation-card]")];
+      const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+      const update = () => {
+        const query = normalize(search.value);
+        const terms = query ? query.split(" ") : [];
+        let visible = 0;
+        cards.forEach((card) => {
+          const operation = operationMap.get(card.dataset.operationCard);
+          const text = normalize(`${operation.name} ${operation.shortReason} ${getOperationSpecialtyLabel(operation)}`);
+          const matches = terms.every((term) => text.includes(term));
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        sections.forEach((section) => {
+          section.hidden = !section.querySelector("[data-operation-card]:not([hidden])");
+        });
+        featured.hidden = Boolean(query);
+        specialtyPicker.hidden = Boolean(query);
+        status.textContent = query
+          ? (visible ? `${visible} ${visible === 1 ? "procedure" : "procedures"} found` : "No matching procedures. Try a different name or clear the search.")
+          : "";
+      };
+
+      search.addEventListener("input", update);
+      window.addEventListener("pageshow", update);
+      update();
     }
 
     function getFocusableModalElements(modal) {
       return Array.from(
         modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
-      ).filter((element) => !element.disabled && !element.hidden && element.getAttribute("aria-hidden") !== "true");
+      ).filter((element) => !element.disabled && !element.closest('[hidden], [aria-hidden="true"]'));
     }
 
     function setModalBackgroundIsolation(active) {
@@ -1509,6 +1406,7 @@
       `;
       modalTitle.textContent = operation.name;
       modalSummary.textContent = getModalSummaryText(operation);
+      modal.querySelector(".study-modal__content").scrollTop = 0;
       modalContent.innerHTML = renderModalOperationContent(operation);
       wireModalDetailToggle(modalContent);
       modalContent.querySelectorAll("[data-study-visual-image]").forEach((image) => {
@@ -1543,7 +1441,7 @@
         detail.hidden = false;
         toggle.setAttribute("aria-expanded", "true");
         toggle.textContent = "Hide Full Reference";
-        detail.scrollIntoView({ behavior: "smooth", block: "start" });
+        detail.scrollIntoView({ block: "start" });
       });
     }
 
@@ -1553,9 +1451,9 @@
         return;
       }
 
-      const modal = document.getElementById("study-modal");
       const closeButton = modal.querySelector("[data-study-modal-close]");
-      modalLastTrigger = trigger || document.activeElement;
+      modalLastTrigger = trigger || document.getElementById("guide-title");
+      modal.dataset.caseId = operationId;
       applyModalOperationContent(operation);
       setModalBackgroundIsolation(true);
       modal.hidden = false;
@@ -1564,12 +1462,12 @@
     }
 
     function closeStudyModal() {
-      const modal = document.getElementById("study-modal");
       const modalMeta = document.getElementById("study-modal-meta");
       const modalTitle = document.getElementById("study-modal-title");
       const modalSummary = document.getElementById("study-modal-summary");
       const modalContent = document.getElementById("study-modal-content");
       modal.hidden = true;
+      delete modal.dataset.caseId;
       modalMeta.innerHTML = "";
       modalTitle.textContent = "";
       modalSummary.textContent = "";
@@ -1582,20 +1480,44 @@
       modalLastTrigger = null;
     }
 
-    function wireModalExperiment() {
+    function syncLocation() {
+      const hash = location.hash.slice(1);
+      showPart(hash === "part-b" ? "b" : hash === "part-c" ? "c" : "a");
+      const caseId = hash.startsWith("case-") ? hash.slice(5) : "";
+      if (operationMap.has(caseId)) {
+        if (modal.dataset.caseId !== caseId) openStudyModal(caseId);
+      } else if (!modal.hidden) {
+        closeStudyModal();
+      }
+    }
+
+    function dismissCase() {
+      closeStudyModal();
+      if (history.state?.openedStudyCase) {
+        history.back();
+      } else {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+
+    function wireCaseLinks() {
       document.querySelectorAll("[data-modal-operation-id]").forEach((trigger) => {
-        trigger.addEventListener("click", () => {
+        trigger.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          history.pushState({ openedStudyCase: true }, "", trigger.hash);
           openStudyModal(trigger.dataset.modalOperationId, trigger);
         });
       });
 
-      const modal = document.getElementById("study-modal");
+      window.addEventListener("hashchange", syncLocation);
+      window.addEventListener("popstate", syncLocation);
       const closeButton = modal.querySelector("[data-study-modal-close]");
       const overlay = modal.querySelector("[data-study-modal-overlay]");
       const dialog = modal.querySelector(".study-modal__dialog");
 
-      closeButton.addEventListener("click", closeStudyModal);
-      overlay.addEventListener("click", closeStudyModal);
+      closeButton.addEventListener("click", dismissCase);
+      overlay.addEventListener("click", dismissCase);
 
       document.addEventListener("keydown", (event) => {
         if (modal.hidden) {
@@ -1635,18 +1557,25 @@
         }
 
         if (event.key === "Escape" && !modal.hidden) {
-          closeStudyModal();
+          dismissCase();
         }
       });
     }
 
-    document.getElementById("guide-title").textContent = guide.title;
-    document.getElementById("guide-subtitle").textContent = guide.subtitle;
-    document.getElementById("panel-a").innerHTML = renderPartA();
-    document.getElementById("panel-b").innerHTML = renderPartB();
-    document.getElementById("panel-c").innerHTML = renderPartC();
-    wireTabs(populateTabs());
-    wireModalExperiment();
+    const dataStatus = document.getElementById("study-data-status");
+    if (guide) {
+      document.getElementById("panel-a").innerHTML = renderPartA();
+      document.getElementById("panel-b").innerHTML = renderPartB();
+      document.getElementById("panel-c").innerHTML = renderPartC();
+      dataStatus.hidden = true;
+      document.querySelector(".switcher").hidden = false;
+      wireTabs();
+      wireCaseSearch();
+      wireCaseLinks();
+      syncLocation();
+    } else {
+      dataStatus.firstChild.textContent = "The case list could not load. ";
+    }
   </script>
 </body>
 </html>
