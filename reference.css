@@ -10,6 +10,13 @@ body { padding: clamp(0rem, 2vw, 1.5rem); }
 }
 
 .hero { padding-block: 1.25rem; }
+.guide-logo {
+  display: block;
+  width: 9rem;
+  height: auto;
+  margin: 0 0 .65rem;
+}
+
 .hero h1 {
   margin-top: 0;
   font-size: clamp(1.75rem, 4vw, 2.65rem);
@@ -58,16 +65,16 @@ body { padding: clamp(0rem, 2vw, 1.5rem); }
 .switch:hover { border-color: var(--accent); }
 
 .switch[aria-selected="true"] {
-  color: var(--accent);
+  color: var(--deep);
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--accent);
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--deep);
   outline-offset: 3px;
 }
 
@@ -165,7 +172,7 @@ summary:focus-visible {
 
 .operation-card__link:focus-visible { outline: none; }
 .operation-card__link:focus-visible::after {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--deep);
   outline-offset: 2px;
 }
 
@@ -182,7 +189,7 @@ summary:focus-visible {
 }
 
 .study-modal__close:focus-visible,
-.study-modal__expand-button:focus-visible { outline-color: var(--accent); }
+.study-modal__expand-button:focus-visible { outline-color: var(--deep); }
 
 .study-modal__header { margin-bottom: 1rem; }
 .study-modal__snapshot-card { padding: .85rem; }
